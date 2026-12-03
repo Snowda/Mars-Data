@@ -4,7 +4,7 @@ use std::ops::RangeInclusive;
 use astro::consts::SPEED_OF_LIGHT;
 use astro::planet::{geocent_apprnt_ecl_coords, Planet};
 use astro::time::{Date, CalType, julian_day};
-use jiff::{SignedDuration, Timestamp, Zoned};
+use jiff::{SignedDuration, Timestamp, ZonedDateTime};
 use jiff::civil::Time;
 use jiff::tz::TimeZone;
 
@@ -30,7 +30,7 @@ pub const fn delay_band_secs() -> RangeInclusive<f64> {
 pub fn mars_comms_delay(start_time: Option<Timestamp>) -> f64 {
     let dt: Timestamp = start_time.unwrap_or_else(Timestamp::now);
 
-    let civil: Zoned = dt.to_zoned(TimeZone::UTC);
+    let civil: ZonedDateTime = dt.to_zoned_datetime(TimeZone::UTC);
 
     // Fold time-of-day into Meeus' decimal day so sub-day resolution is kept, not snapped to midnight.
     let since_midnight: SignedDuration = civil.time().duration_since(Time::midnight());
