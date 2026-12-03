@@ -33,35 +33,35 @@ integration_tests = []
 astro = "2.0.0"
 
 # JSON
-serde = { version = "1.0.219", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"] }
 # float_roundtrip: the default float parser can land 1 ULP off, so a served f64 would not decode to itself.
 serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
 
 # Config
-toml = "1.2.1+spec-1.1.0"
+toml = "1.2.3+spec-1.1.0"
 
 # Networking
 # hyper client over rustls with the aws-lc-rs provider passed explicitly (ring is unmaintained).
 # aws-lc-rs needs a C/cmake toolchain (NASM on Windows). See build_client in weather/fetch.rs.
 http-body-util = "0.1.5"
-hyper = { version = "1.12.0", features = ["client", "http1"] }
+hyper = { version = "1.13.0", features = ["client", "http1"] }
 hyper-rustls = { version = "0.27.10", default-features = false, features = ["http1", "tls12", "webpki-roots"] }
 hyper-util = { version = "0.1.21", features = ["client-legacy", "http1", "tokio"] }
 rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "logging", "std", "tls12"] }
 # serde lets config.toml's weather URL be validated at load.
-url = { version = "2.5.8", features = ["serde"] }
+url = { version = "2.5.9", features = ["serde"] }
 
 # Web framework
-axum = "0.8"
+axum = "0.8.9"
 
 # Threading
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
 
 # Time library
-jiff = { version = "0.2.43", features = ["serde"] }
+jiff = { version = "1.0.2", features = ["serde"] }
 
 # Stack-allocated strings and vecs with known bounds
-arrayvec = { version = "0.7", features = ["serde"] }
+arrayvec = { version = "0.7.8", features = ["serde"] }
 
 # Logging
 tracing = "0.1.44"
